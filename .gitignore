@@ -1,0 +1,5 @@
+build/
+build_*/
+.dep/
+*.o
+licznik_dane.json

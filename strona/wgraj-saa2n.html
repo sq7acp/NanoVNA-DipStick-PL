@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wgraj DipStick PL na SAA-2N | SQ7ACP</title>
+<meta name="description" content="Wgrywanie polskiego programu DipStick na NanoVNA V2_2 / SAA-2N prosto z przeglądarki Chrome lub Edge.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd000'/%3E%3Cpath d='M3 8C12 8 13 25 16 25S20 8 29 8' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Atk;src:url(font/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atk;font-weight:700;src:url(font/atkinson-700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:18px/1.55 Atk,system-ui,sans-serif}h1,h2,p,ul,ol{margin:0}a{color:#ffd000}
+.w{width:min(820px,100% - 40px);margin-inline:auto}:focus-visible{outline:3px solid #6aa5ff;outline-offset:3px}[hidden]{display:none!important}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:18px}.mark{background:#ffd000;color:#000;font-weight:700;padding:2px 9px;text-decoration:none}
+h1{font-size:clamp(38px,7vw,68px);line-height:1;letter-spacing:-.03em;padding-top:26px;text-wrap:balance}.lead{margin-top:18px;color:#d8d8d8;font-size:20px;max-width:36em}
+.test{display:inline-block;border:2px solid #ffd000;color:#ffd000;font-weight:700;padding:2px 10px;margin-top:20px}
+.risk{background:#d40000;margin-top:34px;padding:24px 26px}.risk h2{font-size:clamp(26px,4.6vw,38px);line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}.risk ul{padding-left:22px;margin-top:12px}.risk li{margin-bottom:5px}
+label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:700;cursor:pointer;margin-top:16px}label.ck input{width:26px;height:26px;margin:1px 0 0;flex:none;accent-color:#ffd000}
+.st{border-top:3px solid #3a3a3a;padding:28px 0 32px;margin-top:0}#s1{margin-top:40px}.st h2{font-size:30px;line-height:1.15}.st p,.st ol{margin-top:10px;color:#d8d8d8}.st ol{padding-left:22px}.st li{margin-bottom:6px}
+.st.on{border-top-color:#ffd000}.st.ok{border-top-color:#2ee07f}.st.ok h2::after{content:"gotowe";font-size:16px;color:#2ee07f;margin-left:14px;letter-spacing:0;vertical-align:middle}
+button,.file{font:700 19px Atk,sans-serif;border:2px solid #ffd000;background:#ffd000;color:#000;padding:13px 24px;cursor:pointer;display:inline-block}button:hover:not(:disabled){background:#fff;border-color:#fff}button:disabled{background:#242424;border-color:#3a3a3a;color:#8d8d8d;cursor:not-allowed}
+.file,button.o{background:none;color:#ffd000}.file:hover{color:#fff}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #6aa5ff;outline-offset:3px}.file.off{border-color:#3a3a3a;color:#8d8d8d;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.msg{margin-top:16px;padding:12px 16px;border-left:6px solid #777;background:#161616}.msg.good{border-color:#2ee07f}.msg.bad{border-color:#ff5a4a;background:#2a0d0a}.msg:empty{display:none}
+#work{position:sticky;bottom:0;background:#ffd000;color:#000;padding:16px 0;z-index:5}#work b{font-size:21px;display:block}.bar{height:16px;background:#000;margin:8px 0 6px}.bar i{display:block;height:100%;width:0;background:#fff}
+details{border-top:3px solid #3a3a3a;padding:20px 0}summary{cursor:pointer;font-weight:700;font-size:21px}details p,details ul{margin-top:10px;color:#d8d8d8}
+pre{background:#161616;padding:14px;overflow:auto;max-height:260px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+footer{border-top:3px solid #3a3a3a;padding:26px 0 60px;color:#bbb;font-size:16px}
+#pomoc ol{margin-top:10px}#pomoc li{margin-top:8px}#pomoc p{margin-top:10px}.gop{margin-top:12px}.wymh{font-size:23px;margin-top:26px;border-top:2px solid #fff;padding-top:18px}label.ck span b{display:block}label.ck span{font-weight:400}label.ck span b{font-weight:700}.gen{margin-top:18px}.gen label{font-weight:700;display:block}.gen select{font:700 18px Atk,sans-serif;margin-top:8px;padding:11px 12px;width:min(100%,430px);background:#fff;color:#000;border:0}.gen details{border:0;padding:10px 0 0}.gen summary{font-size:17px}.gen td,.gen th{text-align:left;padding:5px 22px 5px 0;border-bottom:1px solid #ff8a80}.gen details p{color:#fff}.ile{margin-top:20px;background:#000;padding:10px 14px;font-weight:700}.ile.ok{background:#0b5a2d}.mf{float:right;width:min(230px,34%);height:auto;margin:22px 0 14px 22px}.risk{clear:both}h1 span{white-space:nowrap}.nak{width:min(340px,100%);height:auto;display:block;margin-top:12px}</style>
+</head>
+<body>
+<header><div class="w"><a class="mark" href="./">SQ7ACP</a><a href="./#saa2n">Wróć do strony SAA-2N</a></div></header>
+<main class="w">
+<img class="mf" src="img/m-saa.jpg" width="720" height="900" alt="SAA-2N">
+<h1>Wgraj na SAA-2N</h1>
+<p class="lead">Polska wersja DipStick dla NanoVNA V2_2 / SAA-2N z ekranem 4 cale. Zrobił ją Hubert <a href="https://github.com/SP6TKN/NanoVNA-DipStick-PL">SP6TKN</a>. Wydanie testowe 2.0.3-test2.</p>
+<div class="test">Program zrobił Hubert SP6TKN, nie SQ7ACP</div>
+<p style="margin-top:14px;color:#d8d8d8">Masz inny miernik? <a href="./#modele">Wybierz model</a>.</p>
+<div class="msg bad" id="brak" role="alert"></div>
+<section class="risk"><h2>Wgrywasz na własne ryzyko</h2>
+<ul><li><b>Z tego miernika nie da się zrobić kopii.</b> Zapisane kalibracje znikną i trzeba je zrobić od nowa.</li><li><b>Naładuj baterię i nie wyłączaj miernika w trakcie.</b> Gdy straci zasilanie w połowie, może się już nie uruchomić bez programatora SWD.</li><li>Fabryczny program dla SAA-2N pobierz wcześniej ze strony <a href="https://zeenko.tech/" style="color:#fff">zeenko.tech</a>. To droga powrotu.</li><li>Autorzy nie odpowiadają za uszkodzenia ani utratę danych.</li></ul>
+<h3 class="wymh">Potwierdź przed wgraniem</h3><label class="ck"><input type="checkbox" class="wym" id="c1"><span><b>Mam NanoVNA V2_2 / SAA-2N z ekranem 4 cale</b>Na naklejce z tyłu jest „HW version: V2_2”. To nie jest wersja 2,8 cala, V2 Plus, H ani H4.</span></label><img class="nak" src="img/naklejka-saa.jpg" width="580" height="430" alt="Naklejka SAA-2N z napisem HW version: V2_2"><label class="ck"><input type="checkbox" class="wym" id="c2"><span><b>Mam fabryczny program i wiem, że kalibracje znikną</b>Kopii tego miernika zrobić się nie da.</span></label><label class="ck"><input type="checkbox" class="wym" id="z_kabel"><span><b>Bateria jest naładowana, a kabel przesyła dane</b>Nie będę odłączać kabla ani wyłączać miernika w trakcie.</span></label><label class="ck"><input type="checkbox" class="wym" id="c3"><span><b>Wgrywam na własne ryzyko</b>Rozumiem, że program nie ma gwarancji, a autorzy nie odpowiadają za uszkodzenie miernika ani utratę danych.</span></label><p class="ile" id="ile" role="status"></p></section>
+
+<section class="st" id="s1"><h2>1. Tryb wgrywania i połączenie</h2>
+<ol><li>Włącz miernik i podłącz go kablem USB.</li><li>Przełącz go w tryb wgrywania:
+<ul style="margin-top:6px"><li><b>program Zeenko:</b> CONFIG &gt; SETTINGS &gt; BOOTLOAD &gt; RESET AND ENTER BOOT</li><li><b>zwykły program V2:</b> CONFIG &gt; BOOTLOAD</li><li><b>DipStick:</b> Ustawienia &gt; aktualizacja, naciśnij dwa razy</li></ul></li><li>Ekran zostaje taki, jak był, albo robi się biały. Tak ma być.</li><li>Naciśnij Połącz i wybierz miernik z listy, np. „Urządzenie szeregowe USB (COM5)”.</li></ol>
+<div class="row"><button id="polacz" type="button" disabled>Połącz</button><button class="o" id="tryb" type="button" hidden>Przełącz w tryb wgrywania</button></div><div class="msg" id="m1" role="status"></div></section>
+
+<section class="st" id="s2"><h2>2. Wgraj program</h2>
+<p>Miernik potwierdza każdy zapisany kawałek. Całości nie da się z niego odczytać, więc po wgraniu sprawdź, czy się uruchamia.</p>
+<div class="row"><button id="wgraj" type="button" disabled>Wgraj DipStick PL</button></div><div class="msg" id="m2" role="status"></div></section>
+
+<section class="st"><h2>3. Pierwsze uruchomienie</h2><ol><li>Dotknij trzech krzyżyków rysikiem, dokładnie w środek.</li><li>Wybierz, gdzie jest góra ekranu, i popchnij pokrętło w górę.</li><li>Zrób kalibrację: OPEN, SHORT i LOAD na PORT 1.</li></ol></section>
+
+<details id="s4"><summary>Powrót do fabrycznego programu</summary><p>Pobierz plik <code>.bin</code> dla swojego miernika ze strony producenta, połącz miernik w kroku 1 i wskaż plik tutaj.</p>
+<div class="row"><label class="file off" id="inL"><input type="file" id="in" accept=".bin" disabled>Wybierz plik .bin</label><button id="inw" type="button" disabled>Wgraj ten plik</button></div><div class="msg" id="m4" role="status"></div></details>
+<details><summary>Miernika nie ma na liście albo nie odpowiada</summary>
+<ul><li>Zmień kabel. Wiele kabli tylko ładuje.</li><li>Zamknij NanoVNA-QT, NanoVNA-Saver i NanoVNA-App.</li><li>W trybie wgrywania nadal go nie ma? Wejdź w ten tryb z menu, a nie przez trzymanie pokrętła w lewo. Na części SAA-2N ten drugi sposób nie łączy się przez USB.</li><li>Masz już DipSticka, a nie startuje? Włącz miernik z pokrętłem wciśniętym albo przytrzymanym w prawo.</li></ul></details>
+<details><summary>Dziennik</summary><p>Gdy coś pójdzie nie tak, skopiuj to i wyślij do SQ7ACP lub SP6TKN.</p><div class="row"><button class="o" type="button" id="kdz">Kopiuj dziennik</button></div><pre id="log"></pre></details>
+</main>
+<div id="work" hidden><div class="w"><b id="wt"></b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bi"></i></div><span id="wd"></span></div></div>
+<footer><div class="w">Program: Hubert SP6TKN, na bazie DipStick (Dude Tested and Friends), portu V2 (ukbodypilot) i oprogramowania NanoVNA V2. Licencja GNU GPL v3, <a href="https://github.com/SP6TKN/NanoVNA-DipStick-PL">kod źródłowy</a>. Strona do wgrywania: SQ7ACP. Nic nie jest wysyłane do internetu.</div></footer>
+<script>
+(function(){
+'use strict';
+var PLIK='NanoVNA-V2_2-4inch_DipStick-V2.0.3-test2.bin',SHA='9e24be051c4b4dbb301ada8cab4ba331d11df03de572fe6513916ea3fe7244f4';
+var BAZA=0x08004000,KONIEC=0x08030000,KAWALEK=1200;   // program 176 KB; pod nim bootloader, ktorego sie nie rusza
+var FILTR={usbVendorId:0x04b4,usbProductId:0x0008};
+var $=function(i){return document.getElementById(i)};
+var L=null,kto=null,praca=false,wlasny=null,wlasnyN='',zapis=false,t0=Date.now(),tp=0;
+function log(s){$('log').textContent+=((Date.now()-t0)/1000).toFixed(1)+' s  '+s+'\n'}
+function msg(id,t,c){var e=$(id);e.className='msg'+(c?' '+c:'');e.textContent=t||''}
+function spij(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function Blad(t){var e=new Error(t);e.nasz=true;return e}
+
+/* --- port szeregowy z odczytem w tle, zeby dalo sie ustawic limit czasu --- */
+async function otworz(port){
+ await port.open({baudRate:115200});var l={port:port,rx:[],koniec:false,budz:null};
+ l.w=port.writable.getWriter();l.r=port.readable.getReader();
+ l.pompa=(async function(){try{for(;;){var x=await l.r.read();if(x.done)break;for(var i=0;i<x.value.length;i++)l.rx.push(x.value[i]);if(l.budz)l.budz()}}catch(e){log('port: '+e.message)}l.koniec=true;if(l.budz)l.budz()})();
+ return l}
+async function czytaj(l,n,ms){var k=Date.now()+ms;while(l.rx.length<n){if(l.koniec)throw Blad('Połączenie z miernikiem zostało przerwane.');var z=k-Date.now();if(z<=0)return null;await new Promise(function(r){l.budz=r;setTimeout(r,z)});l.budz=null}return l.rx.splice(0,n)}
+async function pisz(l,b,ms){var t;try{await Promise.race([l.w.write(b instanceof Uint8Array?b:Uint8Array.from(b)),new Promise(function(_,r){t=setTimeout(function(){r(Blad('Miernik przestał odbierać dane.'))},ms||8000)})])}finally{clearTimeout(t)}}
+async function zamknij(l){if(!l)return;var krok=async function(f){try{await Promise.race([f(),spij(1500)])}catch(e){}};await krok(function(){return l.r.cancel()});await krok(function(){return l.pompa});try{l.r.releaseLock()}catch(e){}try{l.w.releaseLock()}catch(e){}await krok(function(){return l.port.close()})}
+async function rozlacz(){var l=L;L=null;kto=null;await zamknij(l)}
+
+/* --- rozpoznanie: rejestry F0-F4; F3 = FF oznacza tryb wgrywania --- */
+async function pytaj(l){await spij(150);l.rx.length=0;await pisz(l,new Uint8Array(8));await pisz(l,[0x10,0xf0,0x10,0xf1,0x10,0xf2,0x10,0xf3,0x10,0xf4]);var r=await czytaj(l,5,1500);if(!r)return null;return{typ:r[0],prot:r[1],hw:r[2],maj:r[3],min:r[4],boot:r[3]===255}}
+async function przylacz(port){
+ var l;try{l=await otworz(port)}catch(e){log('otwarcie: '+e.name+' '+e.message);throw Blad('Nie mogę otworzyć portu. Zamknij NanoVNA-QT, NanoVNA-Saver lub inny program, który używa miernika, i spróbuj jeszcze raz.')}
+ var k=null;try{k=await pytaj(l)}catch(e){log('pytanie: '+e.message)}
+ if(!k){await zamknij(l);throw Blad('Miernik nie odpowiada. Sprawdź, czy wybrałeś dobry port, odłącz i podłącz kabel USB, ale nie wyłączaj miernika. Potem połącz jeszcze raz.')}
+ log('typ '+k.typ+', protokol '+k.prot+', plyta '+k.hw+', program '+(k.boot?'tryb wgrywania '+k.min:k.maj+'.'+k.min));
+ if(k.typ!==2){await zamknij(l);throw Blad('To nie jest NanoVNA V2_2 / SAA-2N (typ '+k.typ+'). Nic nie zostało zmienione.')}
+ L=l;kto=k}
+function poPolaczeniu(){if(kto.boot)msg('m1','Połączono. Miernik jest w trybie wgrywania.','good');else msg('m1','Połączono, ale działa zwykły program. Przełącz miernik w tryb wgrywania z jego menu i połącz jeszcze raz. Jeśli masz już DipSticka, wystarczy przycisk „Przełącz w tryb wgrywania”.')}
+
+function sprawdz(b){if(b.length<1024)return'Plik jest za mały.';if(b.length>KONIEC-BAZA)return'Plik jest za duży dla tego miernika.';var v=new DataView(b.buffer,b.byteOffset,b.byteLength),sp=v.getUint32(0,true),r=v.getUint32(4,true);
+ if(sp<0x20001000||sp>0x2000C000||!(r&1)||r<BAZA||r>=BAZA+b.length)return'To nie jest program dla NanoVNA V2_2 / SAA-2N.';return''}
+async function pobierz(){
+ var r;try{r=await fetch(PLIK+'?s='+SHA.slice(0,8),{cache:'no-cache'})}catch(e){throw Blad('Nie udało się pobrać programu ze strony. Sprawdź internet.')}
+ if(!r.ok)throw Blad('Na serwerze nie ma pliku programu (błąd '+r.status+').');var b=new Uint8Array(await r.arrayBuffer());
+ var h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+ if(h!==SHA)throw Blad('Plik programu na serwerze jest uszkodzony lub w innej wersji. Nic nie zostało zmienione.');var z=sprawdz(b);if(z)throw Blad(z);log('program: '+b.length+' bajtow, suma zgodna');return b}
+async function wgraj(b,t){
+ var d=b;if(b.length%4){d=new Uint8Array((b.length+3)&~3).fill(255);d.set(b)}
+ var k=await pytaj(L);if(!k||!k.boot||k.typ!==2)throw Blad('Miernik nie jest już w trybie wgrywania. Połącz go jeszcze raz.');
+ await spij(50);L.rx.length=0;zapis=true;await pisz(L,[0x22,0xe0,BAZA&255,BAZA>>>8&255,BAZA>>>16&255,BAZA>>>24&255]);
+ for(var o=0;o<d.length;o+=KAWALEK){var c=d.subarray(o,Math.min(o+KAWALEK,d.length)),m=new Uint8Array(c.length+3*Math.ceil(c.length/255)+1),p=0;
+  for(var i=0;i<c.length;i+=255){var x=c.subarray(i,Math.min(i+255,c.length));m[p++]=0x28;m[p++]=0xe4;m[p++]=x.length;m.set(x,p);p+=x.length}
+  m[p]=0x0d;await pisz(L,m);if(!await czytaj(L,1,8000)){log('brak potwierdzenia przy '+o);throw Blad('Miernik przestał potwierdzać zapis.')}postep(t,(o+c.length)/d.length)}
+ zapis=false;log('zapisano '+d.length+' bajtow');try{await pisz(L,[0x20,0xef,0x5e]);await spij(200)}catch(e){log('restart: '+e.message)}}
+
+function postep(t,x){if(!tp||x<=0)tp=Date.now();$('work').hidden=false;$('wt').textContent=t;var p=Math.floor(x*100);$('bi').style.width=p+'%';$('pb').setAttribute('aria-valuenow',p);var s=(Date.now()-tp)/1000,z=x>.04?Math.ceil(s/x-s):0;$('wd').textContent=p+'%. Nie wyłączaj miernika i nie odłączaj kabla.'+(z>3?' Zostało ok. '+(z>90?Math.ceil(z/60)+' min.':z+' s.'):'')}
+function stany(){
+ var ok=!brakuje()&&!praca,b=ok&&!!L&&kto.boot;
+ $('polacz').disabled=!ok||!!L&&kto.boot||!navigator.serial||!isSecureContext;$('tryb').hidden=!(L&&!kto.boot);$('tryb').disabled=!ok;$('wgraj').disabled=!b;$('in').disabled=!b;$('inL').classList.toggle('off',!b);$('inw').disabled=!(b&&wlasny);
+ $('s1').className='st'+(L&&kto.boot?' ok':' on');$('s2').className='st'+($('s2').dataset.ok?' ok':b?' on':'')}
+async function rob(id,f){
+ if(praca)return;praca=true;zapis=false;tp=0;stany();var blok=null;if(id!=='m1'&&navigator.wakeLock)navigator.wakeLock.request('screen').then(function(b){blok=b;if(!praca)b.release()},function(){});
+ try{await f()}catch(e){log('BLAD: '+e.name+' '+e.message);var t=e.nasz?e.message:(L&&L.koniec||e.name==='NetworkError'||e.name==='InvalidStateError')?'Połączenie z miernikiem zostało przerwane.':'Nieoczekiwany błąd: '+e.message;
+  if(zapis){t+=' NIE WYŁĄCZAJ MIERNIKA. Jest dalej w trybie wgrywania: odłącz i podłącz sam kabel USB, naciśnij Połącz i wgraj jeszcze raz.';await rozlacz();msg('m1','Rozłączono. Nie wyłączaj miernika, tylko połącz jeszcze raz.','bad')}
+  else if(id==='m1'||L&&L.koniec)await rozlacz();msg(id,t,'bad')}
+ finally{praca=false;$('work').hidden=true;try{if(blok)await blok.release()}catch(e){}stany()}}
+
+var WYM=[].slice.call(document.querySelectorAll('.wym'));function brakuje(){return WYM.filter(function(e){return e.type==='checkbox'?!e.checked:!e.value}).length}function licz(){var n=brakuje();$('ile').className='ile'+(n?'':' ok');$('ile').textContent=n?'Do potwierdzenia zostało: '+n+'. Dopiero wtedy połączysz miernik.':'Wszystko potwierdzone. Możesz połączyć miernik.'}WYM.forEach(function(e){e.addEventListener('change',function(){licz();stany()})});licz();
+
+$('polacz').onclick=function(){rob('m1',async function(){msg('m1','');var p;try{p=await navigator.serial.requestPort({filters:[FILTR]})}catch(e){if(e.name==='NotFoundError')throw Blad('Nie wybrano miernika. Jeśli lista była pusta, zajrzyj niżej do „Miernika nie ma na liście”.');throw e}await rozlacz();await przylacz(p);poPolaczeniu()})};
+$('tryb').onclick=function(){rob('m1',async function(){
+ msg('m1','Przełączam, chwila…');try{await pisz(L,[0x20,0xef,0x5e]);await spij(200)}catch(e){}await rozlacz();await spij(1500);var k=Date.now()+12000;
+ while(Date.now()<k){var a=(await navigator.serial.getPorts()).filter(function(p){var i=p.getInfo();return i.usbVendorId===FILTR.usbVendorId&&i.usbProductId===FILTR.usbProductId});
+  for(var i=0;i<a.length;i++){try{await przylacz(a[i])}catch(e){continue}if(kto.boot){poPolaczeniu();return}await rozlacz()}await spij(700)}
+ throw Blad('Miernik nie przeszedł w tryb wgrywania. Zrób to z jego menu i naciśnij Połącz.')})};
+function gotowe(id,t){return rozlacz().then(function(){msg('m1','Rozłączono, wszystko gotowe.');msg(id,t,'good')})}
+$('wgraj').onclick=function(){if(!confirm('Wgrać DipStick PL 2.0.3-test2 na SAA-2N? Robisz to na własne ryzyko.'))return;rob('m2',async function(){delete $('s2').dataset.ok;msg('m2','');postep('Pobieram program',0);var b=await pobierz();await wgraj(b,'Wgrywam DipStick PL');$('s2').dataset.ok=1;await gotowe('m2','Udało się! Miernik potwierdził zapis całego programu i uruchamia się ponownie. Teraz zrób pierwsze uruchomienie z kroku 3.')})};
+$('in').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;var b=new Uint8Array(await f.arrayBuffer()),z=sprawdz(b);wlasny=z?null:b;wlasnyN=f.name;msg('m4',z?'Tego pliku nie można wgrać. '+z:'Wybrano '+f.name+'. Upewnij się, że to plik dla ekranu 4 cale.',z?'bad':'');stany()};
+$('inw').onclick=function(){if(!confirm('Wgrać plik '+wlasnyN+'?'))return;rob('m4',async function(){postep('Wgrywam '+wlasnyN,0);await wgraj(wlasny,'Wgrywam '+wlasnyN);await gotowe('m4','Miernik potwierdził zapis całego pliku i uruchamia się ponownie.')})};
+$('kdz').onclick=function(){var b=this,t=navigator.userAgent+'\n'+$('log').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Skopiowane';setTimeout(function(){b.textContent='Kopiuj dziennik'},1600)})};
+addEventListener('beforeunload',function(e){if(praca){e.preventDefault();e.returnValue=''}});
+if(navigator.serial)navigator.serial.addEventListener('disconnect',function(e){if(!L||e.target!==L.port||praca)return;log('odlaczono USB');rozlacz();msg('m1','Miernik został odłączony. Połącz jeszcze raz.','bad');stany()});
+if(!isSecureContext)$('brak').innerHTML='Ta strona musi być otwarta przez bezpieczny adres. <a href="'+location.href.replace(/^http:/,'https:')+'">Otwórz przez https</a>';
+else if(!navigator.serial)$('brak').textContent='Ta przeglądarka nie obsługuje wgrywania przez USB. Otwórz stronę w Chrome lub Edge na komputerze.';
+log('start '+PLIK);stany();
+})();
+</script>
+</body></html>

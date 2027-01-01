@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wgraj DipStick PL z przeglądarki | SQ7ACP</title>
+<meta name="description" content="Wgrywanie polskiego programu DipStick PL na NanoVNA-H4 prosto z przeglądarki Chrome lub Edge, z kopią zapasową.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd000'/%3E%3Cpath d='M3 8C12 8 13 25 16 25S20 8 29 8' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Atk;src:url(font/atkinson-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Atk;font-weight:700;src:url(font/atkinson-700.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font:18px/1.55 Atk,system-ui,sans-serif}h1,h2,p,ul,ol{margin:0}a{color:#ffd000}
+.w{width:min(820px,100% - 40px);margin-inline:auto}:focus-visible{outline:3px solid #6aa5ff;outline-offset:3px}[hidden]{display:none!important}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-block:18px}.mark{background:#ffd000;color:#000;font-weight:700;padding:2px 9px;text-decoration:none}
+h1{font-size:clamp(38px,7vw,68px);line-height:1;letter-spacing:-.03em;padding-top:26px;text-wrap:balance}.lead{margin-top:18px;color:#d8d8d8;font-size:20px;max-width:36em}
+.test{display:inline-block;border:2px solid #ffd000;color:#ffd000;font-weight:700;padding:2px 10px;margin-top:20px}
+.risk{background:#d40000;margin-top:34px;padding:24px 26px}.risk h2{font-size:clamp(26px,4.6vw,38px);line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}.risk ul{padding-left:22px;margin-top:12px}.risk li{margin-bottom:5px}
+label.ck{display:flex;gap:12px;align-items:flex-start;font-weight:700;cursor:pointer;margin-top:16px}label.ck input{width:26px;height:26px;margin:1px 0 0;flex:none;accent-color:#ffd000}
+.st{border-top:3px solid #3a3a3a;padding:28px 0 32px;margin-top:0}#s1{margin-top:40px}.st h2{font-size:30px;line-height:1.15}.st p,.st ol{margin-top:10px;color:#d8d8d8}.st ol{padding-left:22px}.st li{margin-bottom:6px}
+.st.on{border-top-color:#ffd000}.st.ok{border-top-color:#2ee07f}.st.ok h2::after{content:"gotowe";font-size:16px;color:#2ee07f;margin-left:14px;letter-spacing:0;vertical-align:middle}
+button,.file{font:700 19px Atk,sans-serif;border:2px solid #ffd000;background:#ffd000;color:#000;padding:13px 24px;cursor:pointer;display:inline-block}button:hover:not(:disabled){background:#fff;border-color:#fff}button:disabled{background:#242424;border-color:#3a3a3a;color:#8d8d8d;cursor:not-allowed}
+.file,button.o{background:none;color:#ffd000}.file:hover{color:#fff}.file input{position:absolute;opacity:0;width:1px;height:1px}.file:focus-within{outline:3px solid #6aa5ff;outline-offset:3px}.file.off{border-color:#3a3a3a;color:#8d8d8d;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.msg{margin-top:16px;padding:12px 16px;border-left:6px solid #777;background:#161616}.msg.good{border-color:#2ee07f}.msg.bad{border-color:#ff5a4a;background:#2a0d0a}.msg:empty{display:none}
+#work{position:sticky;bottom:0;background:#ffd000;color:#000;padding:16px 0;z-index:5}#work b{font-size:21px;display:block}.bar{height:16px;background:#000;margin:8px 0 6px}.bar i{display:block;height:100%;width:0;background:#fff}
+details{border-top:3px solid #3a3a3a;padding:20px 0}summary{cursor:pointer;font-weight:700;font-size:21px}details p,details ul{margin-top:10px;color:#d8d8d8}
+pre{background:#161616;padding:14px;overflow:auto;max-height:260px;font-size:14px;line-height:1.45;white-space:pre-wrap}
+footer{border-top:3px solid #3a3a3a;padding:26px 0 60px;color:#bbb;font-size:16px}
+#pomoc ol{margin-top:10px}#pomoc li{margin-top:8px}#pomoc p{margin-top:10px}.gop{margin-top:12px}.wymh{font-size:23px;margin-top:26px;border-top:2px solid #fff;padding-top:18px}label.ck span b{display:block}label.ck span{font-weight:400}label.ck span b{font-weight:700}.gen{margin-top:18px}.gen label{font-weight:700;display:block}.gen select{font:700 18px Atk,sans-serif;margin-top:8px;padding:11px 12px;width:min(100%,430px);background:#fff;color:#000;border:0}.gen details{border:0;padding:10px 0 0}.gen summary{font-size:17px}.gen td,.gen th{text-align:left;padding:5px 22px 5px 0;border-bottom:1px solid #ff8a80}.gen details p{color:#fff}.ile{margin-top:20px;background:#000;padding:10px 14px;font-weight:700}.ile.ok{background:#0b5a2d}.mf{float:right;width:min(230px,34%);height:auto;margin:22px 0 14px 22px}.risk{clear:both}h1 span{white-space:nowrap}.nak{width:min(340px,100%);height:auto;display:block;margin-top:12px}</style>
+</head>
+<body>
+<header><div class="w"><a class="mark" href="./">SQ7ACP</a><a href="./#h4">Wróć do strony NanoVNA-H4</a></div></header>
+<main class="w">
+<img class="mf" src="img/m-h4.jpg" width="720" height="900" alt="NanoVNA-H4">
+<h1>Wgraj na <span>NanoVNA-H4</span></h1>
+<p class="lead">Podłączasz NanoVNA-H4, robisz kopię i jednym kliknięciem wgrywasz DipStick PL 1.3. Bez instalowania programów i wpisywania komend.</p>
+<div class="test">Sprawdzone na prawdziwym NanoVNA-H4</div>
+<p style="margin-top:14px;color:#d8d8d8">Masz inny miernik? <a href="./#modele">Wybierz model</a>.</p>
+<div class="msg bad" id="brak" role="alert"></div>
+<section class="risk"><h2>Wgrywasz na własne ryzyko</h2>
+<ul><li>Tylko NanoVNA-H4 z ekranem 4 cale. Inny model strona odrzuci.</li><li>Nie odłączaj kabla i nie zamykaj karty, dopóki pracuje pasek postępu.</li></ul>
+<h3 class="wymh">Potwierdź przed wgraniem</h3><label class="ck"><input type="checkbox" class="wym" id="z_model"><span><b>Mam NanoVNA-H4 z ekranem 4 cale</b>A nie NanoVNA-H, F, V2 ani SAA-2N.</span></label><label class="ck"><input type="checkbox" class="wym" id="z_pam"><span><b>Wiem, że ten program jest na pamięć 256 KB</b>Taką ma NanoVNA-H4 (procesor STM32F303). Strona sprawdzi ją po połączeniu i odrzuci inny miernik.</span></label><div class="gen"><label for="gen">Jaki układ generatora ma Twój miernik?</label><select id="gen" class="wym"><option value="">Wybierz z listy</option><option value="MS5351">MS5351 (naklejka …_MS)</option><option value="SWC5351">SWC5351 (naklejka 4.4_ZK)</option><option value="Si5351">Si5351 (naklejka bez dopisku)</option><option value="?">Nie wiem</option></select><details open><summary>Gdzie to sprawdzić?</summary><table><tr><th>Naklejka z tyłu</th><th>Układ</th></tr><tr><td>4.3_MS, 4.4_MS</td><td>MS5351</td></tr><tr><td>4.4_ZK</td><td>SWC5351</td></tr><tr><td>bez dopisku, starsze</td><td>Si5351</td></tr></table><p class="gop"><b>Najpierw układ, potem kalibracja.</b> Po zmianie układu kalibrację trzeba zrobić jeszcze raz. Zły wybór niczego nie uszkodzi, ale wyniki będą błędne.</p></details></div><label class="ck"><input type="checkbox" class="wym" id="z_kop"><span><b>Zrobię kopię i schowam ją w bezpieczne miejsce</b>Bez niej nie odzyskam fabrycznej kalibracji.</span></label><label class="ck"><input type="checkbox" class="wym" id="z_kabel"><span><b>Bateria jest naładowana, a kabel przesyła dane</b>Nie będę odłączać kabla ani wyłączać miernika w trakcie.</span></label><label class="ck"><input type="checkbox" class="wym" id="zgoda"><span><b>Wgrywam na własne ryzyko</b>Rozumiem, że program nie ma gwarancji, a autorzy nie odpowiadają za uszkodzenie miernika ani utratę danych.</span></label><p class="ile" id="ile" role="status"></p></section>
+
+<section class="st" id="s1"><h2>1. Połącz miernik</h2>
+<ol><li>Wyłącz miernik.</li><li>Przytrzymaj wciśnięte pokrętło i włącz go. <b>Ekran zostaje ciemny</b>, tak ma być. Jeśli widzisz menu albo wykres, strona nie znajdzie miernika.</li><li>Podłącz kabel USB, naciśnij Połącz i wybierz z listy <b>STM32 BOOTLOADER</b> lub „DFU in FS Mode”.</li></ol>
+<div class="row"><button id="polacz" type="button" disabled>Połącz</button></div><div class="msg" id="m1" role="status"></div><details id="pomoc"><summary>Miernika nie ma na liście albo nie da się połączyć</summary><p>„Nie znaleziono żadnych zgodnych urządzeń” znaczy, że komputer nie widzi miernika w trybie DFU. Układ generatora nie ma na to wpływu. Sprawdź po kolei:</p>
+<ol><li><b>Ekran musi być ciemny.</b> Widzisz menu albo wykres? To zwykłe włączenie, nie tryb DFU. Wyłącz miernik, wciśnij pokrętło i trzymaj je przez cały czas włączania.</li><li><b>Zmień kabel i gniazdo USB.</b> Wiele kabli tylko ładuje.</li><li><b>Zobacz, czy widzi go Windows.</b> Kliknij prawym przyciskiem Start, otwórz Menedżer urządzeń i poszukaj „STM32 BOOTLOADER” lub nazwy z „DFU”. Nie ma? Wróć do punktu 1.</li><li><b>Windows widzi, a strona nie?</b> Brakuje sterownika. Uruchom <a href="https://zadig.akeo.ie/">Zadig</a>, zaznacz Options, List All Devices, wybierz „STM32 BOOTLOADER”, ustaw WinUSB i naciśnij przycisk instalacji. Nie zmieniaj sterownika żadnego innego urządzenia.</li><li><b>Zamknij</b> STM32CubeProgrammer i dfu-util. Potem jeszcze raz naciśnij Połącz.</li></ol><p>Pasek staje albo idzie bardzo wolno? Podłącz miernik przez hub USB lub do innego gniazda.</p></details></section>
+
+<section class="st" id="s2"><h2>2. Zrób kopię</h2><p>Kopia to jedyna droga do fabrycznego programu i fabrycznej kalibracji. Bez niej strona nie pozwoli wgrywać.</p>
+<div class="row"><button id="kopia" type="button" disabled>Zrób kopię</button><label class="file off" id="mamL"><input type="file" id="mam" accept=".bin" disabled>Mam już kopię</label></div>
+<div class="msg" id="m2" role="status"></div>
+<div class="row" id="jeszcze" hidden><button class="o" type="button" id="zapisz">Zapisz plik jeszcze raz</button></div>
+<label class="ck" id="widzeL" hidden><input type="checkbox" id="widze"><span>Widzę plik kopii w folderze Pobrane</span></label></section>
+
+<section class="st" id="s3"><h2>3. Wgraj DipStick PL 1.3</h2><p>Po wgraniu strona odczyta program z miernika i porówna go bajt po bajcie.</p>
+<div class="row"><button id="wgraj" type="button" disabled>Wgraj program</button></div><div class="msg" id="m3" role="status"></div></section>
+
+<details id="s4"><summary>Przywróć kopię</summary><p>Wgrywa cały miernik z pliku kopii: program, ustawienia i kalibracje. Zastępuje wszystko, co jest w nim teraz. Najpierw połącz miernik w kroku 1.</p>
+<div class="row"><label class="file off" id="przL"><input type="file" id="prz" accept=".bin" disabled>Wybierz plik kopii</label><button id="przywroc" type="button" disabled>Przywróć</button></div><div class="msg" id="m4" role="status"></div></details>
+
+<details><summary>Dziennik</summary><p>Gdy coś pójdzie nie tak, skopiuj to i wyślij do SQ7ACP.</p><div class="row"><button class="o" type="button" id="kdz">Kopiuj dziennik</button></div><pre id="log"></pre></details>
+</main>
+<div id="work" hidden><div class="w"><b id="wt"></b><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="bi"></i></div><span id="wd"></span></div></div>
+<footer><div class="w">Nic nie jest wysyłane do internetu: kopia zapisuje się tylko na Twoim komputerze. Licencja GNU GPL v3, bez żadnej gwarancji. 73 de SQ7ACP</div></footer>
+<script>
+(function(){
+'use strict';
+var PLIK='NanoVNA-H4_DipStick-PL-1.3.dfu',SHA='f1d0d544fe06e75c17e776b30acf544e260c9c864d2f81402a994820fe42a8fa';
+var BAZA=0x08000000,STRONA=2048,CALOSC=262144,GRANICA=0x0802D800;   // od GRANICA leza kalibracje: program nie moze tam siegac
+var $=function(i){return document.getElementById(i)};
+var dev=null,xfer=2048,kopiaOK=false,kopiaBlob=null,kopiaNazwa='',prog=null,pliczek=null,praca=false,zapisRozpoczety=false,ruszony=false,t0=Date.now();
+function log(s){$('log').textContent+=((Date.now()-t0)/1000).toFixed(1)+' s  '+s+'\n'}
+function msg(id,t,c){var e=$(id);e.className='msg'+(c?' '+c:'');e.textContent=t||''}
+function hex(n){return '0x'+(n>>>0).toString(16).toUpperCase().padStart(8,'0')}
+function spij(ms){return new Promise(function(r){setTimeout(r,ms)})}
+function Blad(t){var e=new Error(t);e.nasz=true;return e}
+function limit(p,ms,co){var t;return Promise.race([p,new Promise(function(_,r){t=setTimeout(function(){r(Blad('Miernik przestał odpowiadać ('+co+'). Podłącz go przez hub USB albo do innego gniazda, włącz znów tryb DFU i spróbuj jeszcze raz.'))},ms)})]).finally(function(){clearTimeout(t)})}
+
+/* --- DFU: rozkazy klasy, tak jak robi to dfu-util --- */
+var ST=['appIDLE','appDETACH','dfuIDLE','dfuDNLOAD-SYNC','dfuDNBUSY','dfuDNLOAD-IDLE','dfuMANIFEST-SYNC','dfuMANIFEST','dfuMANIFEST-WAIT-RESET','dfuUPLOAD-IDLE','dfuERROR'];
+async function out(req,val,data){ruszony=true;var r=await limit(dev.controlTransferOut({requestType:'class',recipient:'interface',request:req,value:val,index:0},data||new Uint8Array(0)),20000,'zapis');if(r.status!=='ok')throw Blad('Miernik odrzucił polecenie '+req+'.')}
+async function inn(req,val,len){ruszony=true;var r=await limit(dev.controlTransferIn({requestType:'class',recipient:'interface',request:req,value:val,index:0},len),20000,'odczyt');if(r.status!=='ok')throw Blad('Miernik odmówił odczytu ('+r.status+').');return new Uint8Array(r.data.buffer,r.data.byteOffset,r.data.byteLength)}
+async function stan(){var d=await inn(3,0,6);if(d.length<6)throw Blad('Niepełna odpowiedź miernika.');return{status:d[0],czekaj:d[1]|d[2]<<8|d[3]<<16,stan:d[4]}}
+async function doIdle(){for(var i=0;i<6;i++){var s=await stan();if(s.stan===2)return;if(s.stan===10)await out(4,0);else if(s.stan===4)await spij(Math.min(s.czekaj,2000));else await out(6,0)}throw Blad('Miernik nie wraca do stanu gotowości. Wyłącz go i włącz jeszcze raz w trybie DFU.')}
+async function poZapisie(co){var s;for(var i=0;i<200;i++){s=await stan();if(s.stan!==4&&s.stan!==3)break;await spij(Math.min(Math.max(s.czekaj,1),5000))}
+ if(s.status!==0||s.stan!==5){log('blad: '+co+', status '+s.status+', stan '+(ST[s.stan]||s.stan));if(s.stan===10)await out(4,0);throw Blad('Miernik zgłosił błąd: '+co+' (status '+s.status+').'+(s.status===11?' Układ jest zabezpieczony przed zapisem lub odczytem.':''))}}
+function cmd(k,a){return new Uint8Array([k,a&255,a>>>8&255,a>>>16&255,a>>>24&255])}
+async function adres(a){await out(1,0,cmd(0x21,a));await poZapisie('ustawienie adresu '+hex(a))}
+async function kasuj(a){await out(1,0,cmd(0x41,a));await poZapisie('kasowanie '+hex(a))}
+async function pisz(a,d){await adres(a);await out(1,2,d);await poZapisie('zapis '+hex(a))}
+async function czytaj(a,ile,post){await doIdle();await adres(a);await out(6,0);await doIdle();var b=new Uint8Array(ile),p=0,n=2;while(p<ile){var c=Math.min(xfer,ile-p),d=await inn(2,n++,c);if(d.length!==c)throw Blad('Miernik oddał za mało danych przy '+hex(a+p)+'.');b.set(d,p);p+=c;post(p/ile)}await out(6,0);await doIdle();return b}
+
+/* --- opis pamieci: H4 ma 128 stron po 2 KB, maly NanoVNA-H tylko 64 --- */
+async function napis(i){if(!i)return'';var r=await dev.controlTransferIn({requestType:'standard',recipient:'device',request:6,value:0x0300|i,index:0x0409},255);if(r.status!=='ok')return'';var s='',n=Math.min(r.data.getUint8(0),r.data.byteLength);for(var k=2;k+1<n;k+=2)s+=String.fromCharCode(r.data.getUint16(k,true));return s}
+async function opis(){var r=await dev.controlTransferIn({requestType:'standard',recipient:'device',request:6,value:0x0200,index:0},1024),d=r.data,w=[],p=0;if(r.status!=='ok')return null;
+ while(p+1<d.byteLength){var l=d.getUint8(p),t=d.getUint8(p+1);if(l<2||p+l>d.byteLength)break;if(t===4&&d.getUint8(p+2)===0)w.push({alt:d.getUint8(p+3),i:d.getUint8(p+8)});if(t===0x21&&l>=9){var x=d.getUint16(p+5,true);if(x>=8)xfer=Math.min(1<<Math.floor(Math.log2(x)),2048)}p+=l}
+ for(var k=0;k<w.length;k++)w[k].nazwa=await napis(w[k].i);return w}
+function strony(n){var m=/^@Internal Flash\s*\/0x08000000\/(.+)$/.exec(n||'');if(!m)return null;var s=0,z=true;m[1].split(',').forEach(function(c){var q=/^(\d+)\*(\d+)([ BKM])/.exec(c.trim());if(!q){z=false;return}var b=+q[2]*(q[3]==='K'?1024:q[3]==='M'?1048576:1);if(b!==STRONA)z=false;s+=q[1]*b});return z?s:-1}
+
+async function polacz(){
+ msg('m1','');
+ var d;try{d=await navigator.usb.requestDevice({filters:[{vendorId:0x0483,productId:0xdf11}]})}catch(e){if(e.name==='NotFoundError'){msg('m1','Nie wybrano miernika. Jeśli lista była pusta, miernik nie jest w trybie DFU albo brakuje sterownika. Sprawdź po kolei punkty poniżej.','bad');$('pomoc').open=true;return}throw e}
+ dev=d;
+ try{await dev.open();if(!dev.configuration)await dev.selectConfiguration(1);await dev.claimInterface(0)}
+ catch(e){log('otwarcie: '+e.name+' '+e.message);dev=null;throw Blad('Przeglądarka widzi miernik, ale nie może się z nim połączyć. Zamknij STM32CubeProgrammer i dfu-util. W Windows może być potrzebny sterownik WinUSB z programu Zadig, opis jest niżej.')}
+ var w=null;try{w=await opis()}catch(e){log('opis: '+e.message)}
+ if(!w||!w.some(function(x){return x.nazwa}))w=dev.configuration.interfaces[0].alternates.map(function(a){return{alt:a.alternateSetting,nazwa:a.interfaceName}});
+ w.forEach(function(x){log('pamiec '+x.alt+': '+x.nazwa)});log('blok '+xfer);
+ var f=w.filter(function(x){return strony(x.nazwa)!==null})[0],ile=f?strony(f.nazwa):0;
+ if(ile!==CALOSC){await rozlacz();throw Blad(ile===131072?'To wygląda na małe NanoVNA-H (2,8 cala), a program jest tylko dla NanoVNA-H4. Nic nie zostało zmienione.':'To nie wygląda na NanoVNA-H4. Nic nie zostało zmienione.')}
+ await dev.selectAlternateInterface(0,f.alt);await doIdle();
+ msg('m1','Połączono. To NanoVNA-H4 w trybie DFU.','good');
+}
+async function rozlacz(){var d=dev;dev=null;try{if(d)await d.close()}catch(e){}}
+
+function sensowna(b){if(b.length!==CALOSC)return'Plik ma '+b.length+' bajtów, a powinien mieć 262144.';var v=new DataView(b.buffer,b.byteOffset),sp=v.getUint32(0,true),r=v.getUint32(4,true);
+ if((sp>>>28!==2&&sp>>>28!==1)||r<BAZA||r>=BAZA+CALOSC||!(r&1))return'W tym pliku nie ma działającego programu.';return''}
+function szukaj(b,t){var s=new TextDecoder('latin1').decode(b);var i=s.indexOf(t);return i<0?'':s.substr(i,40).split(/[^\x20-\x7e]/)[0]}
+async function pobierzProg(){
+ if(prog)return prog;var r;try{r=await fetch(PLIK+'?s='+SHA.slice(0,8),{cache:'no-cache'})}catch(e){throw Blad('Nie udało się pobrać programu ze strony. Sprawdź internet.')}
+ if(!r.ok)throw Blad('Na serwerze nie ma pliku programu (błąd '+r.status+').');
+ var a=await r.arrayBuffer(),h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a))).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
+ if(h!==SHA)throw Blad('Plik programu na serwerze jest uszkodzony lub w innej wersji. Nic nie zostało zmienione.');
+ var v=new DataView(a),n=new Uint8Array(a),t=new TextDecoder('latin1').decode(n.subarray(0,17));
+ if(t.slice(0,5)!=='DfuSe'||n[10]!==1||t.slice(11,17)!=='Target'||v.getUint32(11+270,true)!==1)throw Blad('Nieznana budowa pliku programu.');
+ var ad=v.getUint32(285,true),l=v.getUint32(289,true);if(ad!==BAZA||293+l+16!==n.length||BAZA+l>GRANICA)throw Blad('Plik programu ma zły adres lub rozmiar.');
+ log('uklad: '+$('gen').value);log('program: '+l+' bajtow, suma zgodna');return prog=n.slice(293,293+l)}
+
+/* --- zapis z kontrola --- */
+async function zapisz(b,tekst){
+ var n=Math.ceil(b.length/STRONA);await doIdle();zapisRozpoczety=true;
+ for(var i=0;i<n;i++){var a=BAZA+i*STRONA,c=b.subarray(i*STRONA,Math.min(b.length,(i+1)*STRONA)),pusta=c.every(function(x){return x===255});await kasuj(a);
+  if(!pusta){var d=c;if(c.length%8){d=new Uint8Array(Math.ceil(c.length/8)*8).fill(255);d.set(c)}for(var p=0;p<d.length;p+=xfer)await pisz(a+p,d.slice(p,p+xfer))}
+  postep(tekst,(i+1)/n*.7)}
+ log('zapisano stron: '+n);
+ // cale strony: przy krotszym ostatnim kawalku uklad liczy inny adres (blok razy dlugosc odczytu)
+ var o=await czytaj(BAZA,n*STRONA,function(x){postep('Sprawdzam zapis',.7+x*.3)});
+ for(var k=0;k<b.length;k++)if(o[k]!==b[k]){log('roznica przy '+hex(BAZA+k));throw Blad('Kontrola wykryła błąd zapisu przy '+hex(BAZA+k)+'.')}
+ log('kontrola: zgodne');zapisRozpoczety=false}
+
+var tp=0;
+function postep(t,x){if(!tp||x<=0)tp=Date.now();$('work').hidden=false;$('wt').textContent=t;var p=Math.floor(x*100);$('bi').style.width=p+'%';$('pb').setAttribute('aria-valuenow',p);var s=(Date.now()-tp)/1000,z=x>.04?Math.ceil(s/x-s):0;$('wd').textContent=p+'%. Nie odłączaj kabla.'+(z>3?' Zostało ok. '+(z>90?Math.ceil(z/60)+' min.':z+' s.'):'')}
+function stany(){
+ var ok=!brakuje()&&!praca,p=ok&&!!dev;
+ $('polacz').disabled=!ok||!!dev||!navigator.usb||!isSecureContext;$('kopia').disabled=!p;$('mam').disabled=!p;$('mamL').classList.toggle('off',!p);$('wgraj').disabled=!(p&&kopiaOK);
+ $('prz').disabled=!p;$('przL').classList.toggle('off',!p);$('przywroc').disabled=!(p&&pliczek);
+ $('s1').className='st'+(dev?' ok':' on');$('s2').className='st'+(kopiaOK?' ok':dev?' on':'');$('s3').className='st'+($('s3').dataset.ok?' ok':dev&&kopiaOK?' on':'')}
+async function rob(id,f){
+ if(praca)return;praca=true;ruszony=false;tp=0;stany();var blok=null;if(navigator.wakeLock&&id!=='m1')navigator.wakeLock.request('screen').then(function(b){blok=b;if(!praca)b.release()},function(){});
+ try{await f()}catch(e){log('BLAD: '+e.name+' '+e.message);if(id==='m1')await rozlacz();var t=e.nasz?e.message:(e.name==='NetworkError'||e.name==='NotFoundError'||e.name==='InvalidStateError'||!dev)?'Połączenie z miernikiem zostało przerwane.':'Nieoczekiwany błąd: '+e.message;
+  if(zapisRozpoczety)t+=' Zapis nie został dokończony, więc miernik może się nie włączyć. To da się naprawić: wejdź jeszcze raz w tryb DFU, połącz i powtórz wgrywanie. Kopii nie rób drugi raz, użyj „Mam już kopię”.';
+  msg(id,t,'bad');if((!e.nasz||ruszony)&&id!=='m1'){await rozlacz();msg('m1','Rozłączono. Włącz tryb DFU i połącz jeszcze raz.')}}
+ finally{praca=false;$('work').hidden=true;try{if(blok)await blok.release()}catch(e){}stany()}}
+function pobierz(){var a=document.createElement('a'),u=URL.createObjectURL(kopiaBlob);a.href=u;a.download=kopiaNazwa;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
+
+var WYM=[].slice.call(document.querySelectorAll('.wym'));function brakuje(){return WYM.filter(function(e){return e.type==='checkbox'?!e.checked:!e.value}).length}function licz(){var n=brakuje();$('ile').className='ile'+(n?'':' ok');$('ile').textContent=n?'Do potwierdzenia zostało: '+n+'. Dopiero wtedy połączysz miernik.':'Wszystko potwierdzone. Możesz połączyć miernik.'}WYM.forEach(function(e){e.addEventListener('change',function(){licz();stany()})});licz();
+
+$('polacz').onclick=function(){rob('m1',polacz)};
+$('kopia').onclick=function(){rob('m2',async function(){
+ kopiaOK=false;$('widze').checked=false;$('widzeL').hidden=$('jeszcze').hidden=true;msg('m2','');postep('Robię kopię',0);
+ var b=await czytaj(BAZA,CALOSC,function(x){postep('Robię kopię',x)}),z=sensowna(b);
+ if(z)throw Blad('Odczytana kopia jest zła. '+z+' Jeśli poprzednie wgrywanie zostało przerwane, użyj „Mam już kopię” i wskaż wcześniejszy plik.');
+ var d=new Date(),q=function(n){return String(n).padStart(2,'0')};kopiaNazwa='h4-kopia-'+d.getFullYear()+'-'+q(d.getMonth()+1)+'-'+q(d.getDate())+'-'+q(d.getHours())+q(d.getMinutes())+'.bin';
+ kopiaBlob=new Blob([b],{type:'application/octet-stream'});pobierz();var s=szukaj(b,'DipStick PL');log('kopia: '+b.length+' bajtow'+(s?', '+s:''));
+ msg('m2','Kopia gotowa: '+kopiaNazwa+', 262144 bajty.'+(s?' W mierniku jest już DipStick, więc zachowaj też starszą kopię z fabrycznym programem.':'')+' Sprawdź, czy plik jest na dysku.','good');$('widzeL').hidden=$('jeszcze').hidden=false})};
+$('zapisz').onclick=pobierz;
+$('widze').onchange=function(){kopiaOK=this.checked;stany()};
+$('mam').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;var b=new Uint8Array(await f.arrayBuffer()),z=sensowna(b);$('widzeL').hidden=$('jeszcze').hidden=true;$('widze').checked=false;kopiaOK=!z;msg('m2',z?'To nie jest dobra kopia. '+z:'Kopia '+f.name+' jest w porządku. Nie kasuj jej.',z?'bad':'good');stany()};
+$('wgraj').onclick=function(){if(!confirm('Wgrać DipStick PL 1.3 na NanoVNA-H4? Robisz to na własne ryzyko.'))return;rob('m3',async function(){
+ delete $('s3').dataset.ok;msg('m3','');postep('Pobieram program',0);var b=await pobierzProg();await zapisz(b,'Wgrywam DipStick PL 1.3');$('s3').dataset.ok=1;await rozlacz();
+ msg('m1','Rozłączono, wszystko gotowe.');msg('m3','Udało się! Program jest wgrany i sprawdzony. Odłącz kabel, wyłącz miernik i włącz go zwyczajnie. Zobaczysz logo SQ7ACP. '+(($('gen').value==='?')?'Odczytaj naklejkę z tyłu i ustaw układ w Ustawienia, Układ generatora':'Wejdź w Ustawienia, Układ generatora i ustaw '+$('gen').value)+', a potem zrób kalibrację.','good')})};
+$('prz').onchange=async function(){var f=this.files[0];this.value='';if(!f)return;var b=new Uint8Array(await f.arrayBuffer()),z=sensowna(b);pliczek=z?null:b;msg('m4',z?'Tego pliku nie można wgrać. '+z:'Wybrano '+f.name+'. Naciśnij Przywróć.',z?'bad':'');stany()};
+$('przywroc').onclick=function(){if(!confirm('Zastąpić wszystko w mierniku zawartością kopii?'))return;rob('m4',async function(){postep('Przywracam kopię',0);await zapisz(pliczek,'Przywracam kopię');await rozlacz();msg('m1','Rozłączono, wszystko gotowe.');msg('m4','Kopia przywrócona i sprawdzona. Wyłącz miernik i włącz go zwyczajnie.','good')})};
+$('kdz').onclick=function(){var b=this,t=navigator.userAgent+'\n'+$('log').textContent;navigator.clipboard.writeText(t).then(function(){b.textContent='Skopiowane';setTimeout(function(){b.textContent='Kopiuj dziennik'},1600)})};
+addEventListener('beforeunload',function(e){if(praca){e.preventDefault();e.returnValue=''}});
+if(navigator.usb)navigator.usb.addEventListener('disconnect',function(e){if(e.device!==dev)return;log('odlaczono USB');dev=null;if(!praca){msg('m1','Miernik został odłączony. Połącz jeszcze raz.','bad');stany()}});
+if(!isSecureContext)$('brak').innerHTML='Ta strona musi być otwarta przez bezpieczny adres. <a href="'+location.href.replace(/^http:/,'https:')+'">Otwórz przez https</a>';
+else if(!navigator.usb)$('brak').textContent='Ta przeglądarka nie obsługuje USB. Otwórz stronę w Chrome lub Edge na komputerze.';
+log('start '+PLIK);stany();
+})();
+</script>
+</body></html>
